@@ -59,7 +59,7 @@ one undo.
 | **Widgets** | `BoardView` with edge auto-scroll while dragging, `BoardLaneColumn` with WIP badges and a drop target in every gap, `BoardCardTile`, `BoardToolbar`, `CardDetailSheet`, empty states |
 | **Theme** | `BoardThemeData` as a `ThemeExtension`: light and dark from one seed, eight label colours, five lane colours, fallback to the ambient `ColorScheme` |
 | **Demo** | *Lumen Notes*: a five-lane sprint board with 15 cards, one full lane, one overdue card, one blocked card and a selectable batch move |
-| **Quality** | `flutter analyze` clean, **288 tests**, 320/360/430 dp at 1.0×/2.0×/3.0× text, light and dark, right-to-left, and the shipped ZIP re-tested from a clean directory |
+| **Quality** | `flutter analyze` clean, **289 tests**, 320/360/430 dp at 1.0×/2.0×/3.0× text, light and dark, right-to-left, and the shipped ZIP re-tested from a clean directory |
 
 <p align="center">
   <img src="showcase/screen-1-phone.png" width="230" alt="The board on a phone">
