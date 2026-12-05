@@ -145,3 +145,33 @@ resell or publish the source itself. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMME
 - Gumroad — $2.90: https://stephencolor.gumroad.com/l/flutter-boardforge-kit
 - Codester — $15: https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
 - The other nine kits in the series: https://www.codester.com/StephenColor
+
+---
+
+## The Flutter Production Suite
+
+Ten zero-dependency Flutter kits, 1,676 tests between them. This one is part of the series — the
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $29.00 bought one at a time.
+
+<p align="center">
+  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
+    <img src="showcase/series-cover-1280x720.png" alt="The ten kits of the Flutter Production Suite" width="880">
+  </a>
+</p>
+
+| # | Kit | What it does |
+|---|-----|--------------|
+| 01 | [AI Starter Kit](https://github.com/StephenColor/flutter-ai-starter-kit) | streaming AI chat plus the subscription paywall behind it |
+| 02 | [VoiceMode Kit](https://github.com/StephenColor/flutter-voice-mode-kit) | full-screen voice assistant: waveform, states and barge-in |
+| 03 | [StreamKit](https://github.com/StephenColor/flutter-streaming-markdown-kit) | streamed Markdown chat UI with code blocks and tool-call cards |
+| 04 | [PaywallFlow Kit](https://github.com/StephenColor/flutter-paywall-flow-kit) | six paywall and trial-funnel layouts on one purchase machine |
+| 05 | [SyncSpool Kit](https://github.com/StephenColor/flutter-syncspool-kit) | offline-first sync queue and the sync-status UI for it |
+| 06 | [FirstRun Kit](https://github.com/StephenColor/flutter-firstrun-kit) | first-run onboarding, permission priming and a spotlight tour |
+| 07 | [FormCraft Kit](https://github.com/StephenColor/flutter-formcraft-kit) | multi-step forms: async validation, branching and draft resume |
+| 08 | [PaletteKit](https://github.com/StephenColor/flutter-palette-kit) | command palette with fuzzy, ranked, faceted search |
+| 09 | [SlotForge Kit](https://github.com/StephenColor/flutter-slotforge-kit) | booking slots, agenda and time-zone-safe wall-clock time |
+| 10 | **BoardForge Kit** *(this kit)* | kanban engine: fractional rank keys, WIP limits, batch undo |
+
+The licence in each repository is the same one: use it in unlimited apps, modify it, ship it closed
+source. Bundle buyers get the same ten packages, with a bundle README and a manifest listing every
+kit's version and test count.
