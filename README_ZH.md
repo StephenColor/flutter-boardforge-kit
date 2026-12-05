@@ -1,0 +1,122 @@
+[English](README.md) | **简体中文**
+
+# BoardForge Kit for Flutter
+
+**一套能撑过真实冲刺的看板引擎：分数排序键、原子移动与类型化拒绝、WIP 上限、批量撤销、可保存的筛选视图——零第三方依赖。**
+
+<p align="center">
+  <img src="showcase/screens-overview.png" alt="平板与手机上的看板、满列拒绝投放、搜索高亮、卡片详情与深色模式" width="880">
+</p>
+
+本仓库是公开展示页。源码是商业包，在
+[Gumroad（$2.90）](https://stephencolor.gumroad.com/l/flutter-boardforge-kit) 与
+[Codester](https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine)
+出售。这里没有任何 `.dart` 文件。
+
+---
+
+## 为什么值得买：三个反复重写的问题
+
+**1. 拖一张卡，整列都要重写。** 用 `int order` 存顺序，把第 2 张拖到第 1 张上面，就要重排下面所有卡：几百行写入、列表肉眼可见地跳动，两台设备同时拖还会丢更新。BoardForge 用**分数排序键**：卡片落在两个邻居之间时，只为它算一个新字符串，其余卡片一个都不动。
+
+**2. WIP 上限只是装饰。** 标题写着"进行中 · 最多 3"的列，如果还能塞进第 4 张，那它只是文案而不是规则。所有移动都经过同一个引擎：统计目标列占用、加上进入的卡片，超出就返回 `wipLimit` 类型的拒绝，而不是照样写库。拖动悬停时列边框会变红，手指抬起前就知道会被拒绝。
+
+**3. 撤销只回退五张里的一张。** 看板上批量操作才是常态——选中三张、移到 Review——用逆操作做撤销，只会恢复一张，看板停在半路。BoardForge 保存**不可变的看板快照**，所以批量移动是一步、一个标签、一次撤销。
+
+<p align="center">
+  <img src="showcase/screen-2-board.png" width="620" alt="四列，带 WIP 徽标：4/5、3/3、2/2">
+  <br>
+  <img src="showcase/screen-5-drag.png" width="400" alt="两张卡片之间的投放插入线">
+  <img src="showcase/screen-7-wip.png" width="400" alt="满列在拖动悬停时变红">
+</p>
+
+## 包含什么
+
+| 模块 | 内容 |
+| --- | --- |
+| **排序键** | `RankKey`：base62 分数索引，`between` / `after` / `before` / `sequence`；键永远不以 `0` 结尾，比较就是普通字符串比较，追加一千次仍然只有十几个字符 |
+| **看板模型** | `Board`、`BoardLane`、`BoardCard`：不可变、按 rank 排序，`validate()` 可检查导入数据；标签、清单、负责人、优先级、截止日期、阻塞原因 |
+| **移动引擎** | `BoardMover`：单张与批量移动、同列索引修正、WIP 上限、`moveToEnd`、`rebalance`、`wouldExceedWip`，以及类型化拒绝（`noSuchCard`、`noSuchLane`、`wipLimit`、`unchanged`、`emptySelection`） |
+| **撤销** | `BoardHistory`：有上限的快照栈、带标签、支持重做，新操作会清空重做分支 |
+| **多选** | `BoardSelection`：点选、按可见顺序的范围选择、全选、删除后 `retain` 清理、按看板顺序取出批量 |
+| **筛选视图** | `BoardQuery`：多词搜索与高亮区间、标签 AND/OR、优先级、截止日期分组、负责人、只看阻塞，三种排序 |
+| **日期** | `DueBucket` 与 `civil_day`：逾期 / 今天 / 明天 / 本周 / 下周 / 更晚，按"日历日编号"计算，夏令时那一夜不会把"今天"算错 |
+| **控制器** | `BoardController`：一个 `ChangeNotifier` 管视图、选择、拖拽会话、撤销、增删改和可注入的时钟 |
+| **组件** | `BoardView`（拖拽到边缘自动滚动）、`BoardLaneColumn`（WIP 徽标 + 每个间隙都是投放区）、`BoardCardTile`、`BoardToolbar`、`CardDetailSheet`、空状态 |
+| **主题** | `BoardThemeData` 主题扩展：一个种子色出浅色与深色、8 个标签色、5 个列色，没有配置时回落到环境 `ColorScheme` |
+| **演示** | *Lumen Notes*：五列、15 张卡的冲刺看板，含满列、逾期卡、阻塞卡与批量移动 |
+| **质量** | `flutter analyze` 零问题、**288 项测试**、320/360/430dp × 1.0/2.0/3.0 倍字号、浅色与深色、RTL，发货 ZIP 解压后干净目录复测 |
+
+<p align="center">
+  <img src="showcase/screen-1-phone.png" width="230" alt="手机上的看板">
+  <img src="showcase/screen-3-search.png" width="230" alt="带高亮的搜索">
+  <img src="showcase/screen-6-sheet.png" width="230" alt="卡片详情面板">
+  <img src="showcase/screen-9-dark.png" width="230" alt="深色模式">
+</p>
+
+## 一次移动是怎么发生的
+
+```dart
+final MoveResult result = controller.moveCard(
+  cardId: 'c-toolbar',
+  toLaneId: 'review',
+  index: 0,                  // 目标列当前显示中的槽位
+);
+if (!result.ok) {
+  showSnack(result.detail!); // "Review is limited to 2 cards"
+}
+```
+
+- `index` 从 `0` 到 `laneLength`（等于追加）；同列移动时引擎会减掉位于落点上方的卡片。
+- 只有被移动的卡片会拿到新键：一次拖拽是 O(1) 次写入，而不是 O(列长)。
+- 被拒绝的移动返回类型化的 `failure` 与现成 `detail`，并且不写撤销记录。
+- 撤销保存上一份看板，所以批量移动是一步，改名也不会按每次按键污染历史。
+
+## 排序键
+
+```dart
+RankKey.first();                  // '0V'
+RankKey.between('0V', '0W');      // '0VV'  插到前两张之间
+RankKey.after('0V');              // '0W'   追加
+RankKey.before('0V');             // '0F'   插到最前
+RankKey.sequence(4);              // ['0V', '0W', '0X', '0Y'] 重新压紧一列
+```
+
+字母表顺序与 ASCII 一致，所以比较就是普通文本顺序。键永不以 `0` 结尾——这是它下方永远还有空间的原因；`between` 宁可抛错，也不返回排序错误侧的键。
+
+## 筛选视图
+
+```dart
+final BoardQuery view = const BoardQuery()
+    .toggleLabel('bug')          // 一个标签 = OR
+    .toggleLabel('design')       // 两个标签 = AND
+    .withDue(DueFilter.thisWeek)
+    .withSort(BoardSort.dueDate);
+
+controller.setQuery(view);
+```
+
+- 文本按空格切词，每个词都必须出现在标题、备注、负责人或标签名里。
+- 高亮区间在**原字符串**上匹配，所以"小写后长度会变"的标题（如 `İstanbul`）也能高亮正确的字符。
+- 截止日期分组是日历日而不是时长；每周从周一开始，按日历日编号比较，所以夏令时不会算错。
+
+## 哪些是演示、哪些要你自己接
+
+*Lumen Notes* 看板与那 240ms 的"请求"都是本地的：没有网络请求、密钥或账号，改动只存在内存里，重启就恢复。持久化、同步、冲突合并与登录由你实现——控制器不可变的快照和类型化结果就是接入点，包内 README 逐项说明了。
+
+## 运行要求
+
+- Flutter 3.35 或更新（实测 3.50.0 / Dart 3.14.0）
+- Dart SDK >= 3.9.0 < 4.0.0
+- 无第三方依赖
+- 不含 `android/` 与 `ios/` 目录：先用你的包名 `flutter create`，再把 `lib/` 与 `pubspec.yaml` 覆盖进去
+
+## 授权
+
+商业授权：可在无限个应用中使用源码、修改、闭源发布；不得转售或公开源码本身。详见 [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md)。
+
+## 购买
+
+- Gumroad — $2.90：https://stephencolor.gumroad.com/l/flutter-boardforge-kit
+- Codester — $15：https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
+- 系列其余九款：https://www.codester.com/StephenColor

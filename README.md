@@ -1,0 +1,147 @@
+**English** | [简体中文](README_ZH.md)
+
+# BoardForge Kit for Flutter
+
+**A kanban board that survives a real sprint: fractional rank keys, atomic moves with typed refusals, WIP limits, batch undo and saved filter views — zero third-party dependencies.**
+
+<p align="center">
+  <img src="showcase/screens-overview.png" alt="The board on a tablet and a phone, a full lane refusing a drop, search highlights, the card sheet and dark mode" width="880">
+</p>
+
+This repository is the public showcase. The source code is a commercial package, sold on
+[Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-boardforge-kit) and
+[Codester](https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine).
+No `.dart` files live here.
+
+---
+
+## The board you keep rebuilding
+
+Every app with a kanban view ends up rewriting the same three things, and every rewrite starts with
+"how hard can it be".
+
+**1. One drag rewrites the whole lane.** `order` as an `int` per card means dropping card 2 above
+card 1 renumbers every card below it — hundreds of rows, a visible jump, and a lost update when two
+devices drag at once. BoardForge orders cards with **fractional rank keys**: a card dropped between
+two neighbours gets one new string, computed from those two only. Nothing else in the lane is
+touched, and the order survives a merge.
+
+**2. The WIP limit is decoration.** A lane titled "In progress · max 3" that accepts a fourth card is
+a label, not a rule. Every move goes through one engine that counts the destination lane's
+occupancy, adds the incoming cards, and returns a typed `wipLimit` rejection instead of writing the
+row. The lane paints itself red while the drag hovers it, so the refusal is visible before the
+finger lifts.
+
+**3. Undo rewinds one card out of five.** Batch moves are the norm on a board — select three, send
+them to Review — and an undo built from inverse operations restores one and leaves the board
+half-moved. BoardForge keeps **immutable board snapshots**, so a batch move is one step, one label,
+one undo.
+
+<p align="center">
+  <img src="showcase/screen-2-board.png" width="620" alt="Four lanes with WIP badges: 4/5, 3/3, 2/2">
+  <br>
+  <img src="showcase/screen-5-drag.png" width="400" alt="A drop indicator between two cards">
+  <img src="showcase/screen-7-wip.png" width="400" alt="A full lane turning red under a drag">
+</p>
+
+## What you get
+
+| Area | Included |
+| --- | --- |
+| **Rank keys** | `RankKey` — base62 fractional index: `between`, `after`, `before`, `sequence`. Keys never end in `0`, comparison is plain string order, and a thousand appends still sort on about a dozen characters |
+| **Board model** | `Board`, `BoardLane`, `BoardCard` — immutable, rank-ordered, with `validate()` for imported data, labels, checklists, assignees, priority, due dates and a blocked reason |
+| **Move engine** | `BoardMover` — single and batch moves, same-lane index adjustment, WIP limits, `moveToEnd`, `rebalance`, `wouldExceedWip`, typed rejections (`noSuchCard`, `noSuchLane`, `wipLimit`, `unchanged`, `emptySelection`) |
+| **Undo** | `BoardHistory` — bounded snapshot stack with labels, redo, and redo cleared on a new edit |
+| **Selection** | `BoardSelection` — toggle, shift-range over the visible order, select-all, `retain` after deletion, batch extraction in board order |
+| **Saved views** | `BoardQuery` — multi-token text search with highlight spans, AND/OR label filters, priority, due buckets, assignee, blocked-only, and three sorts |
+| **Dates** | `DueBucket` and `civil_day` — overdue / today / tomorrow / this week / next week / later on calendar-day numbers, so a daylight-saving night cannot move "today" |
+| **Controller** | `BoardController` — one `ChangeNotifier`: view, selection, drag session, undo, add/edit/delete, clock injection |
+| **Widgets** | `BoardView` with edge auto-scroll while dragging, `BoardLaneColumn` with WIP badges and a drop target in every gap, `BoardCardTile`, `BoardToolbar`, `CardDetailSheet`, empty states |
+| **Theme** | `BoardThemeData` as a `ThemeExtension`: light and dark from one seed, eight label colours, five lane colours, fallback to the ambient `ColorScheme` |
+| **Demo** | *Lumen Notes*: a five-lane sprint board with 15 cards, one full lane, one overdue card, one blocked card and a selectable batch move |
+| **Quality** | `flutter analyze` clean, **288 tests**, 320/360/430 dp at 1.0×/2.0×/3.0× text, light and dark, right-to-left, and the shipped ZIP re-tested from a clean directory |
+
+<p align="center">
+  <img src="showcase/screen-1-phone.png" width="230" alt="The board on a phone">
+  <img src="showcase/screen-3-search.png" width="230" alt="Search with highlighted matches">
+  <img src="showcase/screen-6-sheet.png" width="230" alt="The card detail sheet">
+  <img src="showcase/screen-9-dark.png" width="230" alt="Dark mode">
+</p>
+
+## How a move works
+
+```dart
+final MoveResult result = controller.moveCard(
+  cardId: 'c-toolbar',
+  toLaneId: 'review',
+  index: 0,                  // the drop slot as it is displayed now
+);
+if (!result.ok) {
+  showSnack(result.detail!); // "Review is limited to 2 cards"
+}
+```
+
+- `index` runs from `0` to `laneLength` (which appends); for a same-lane move the engine subtracts
+  the cards that sat above the drop point.
+- Only the moved cards receive a new rank. A drag is O(1) writes, not O(lane).
+- A refused move returns a typed `failure` and a ready-made `detail`, and records no undo step.
+- Undo stores the previous board, so a batch move is one step and a rename does not pollute the
+  history with per-keystroke edits.
+
+## Rank keys
+
+```dart
+RankKey.first();                  // '0V'
+RankKey.between('0V', '0W');      // '0VV'  — drop between the first two cards
+RankKey.after('0V');              // '0W'   — append
+RankKey.before('0V');             // '0F'   — prepend
+RankKey.sequence(4);              // ['0V', '0W', '0X', '0Y'] — rebalance a lane
+```
+
+The alphabet is ordered the way ASCII sorts it, so comparison is plain text order. Keys never end in
+`0`, which is what leaves room underneath them; `between` throws rather than return a key that sorts
+on the wrong side.
+
+## Saved views
+
+```dart
+final BoardQuery view = const BoardQuery()
+    .toggleLabel('bug')          // one label = OR
+    .toggleLabel('design')       // two labels = AND
+    .withDue(DueFilter.thisWeek)
+    .withSort(BoardSort.dueDate);
+
+controller.setQuery(view);
+```
+
+- Text is split into tokens; every token must appear in the title, notes, assignee or a label name.
+- Highlight spans are matched over the original string, so a title whose lower-case form is longer
+  (`İstanbul`) still highlights the right characters.
+- Due buckets are calendar days, not durations; weeks start on Monday, and buckets survive a clock
+  change because they compare civil day numbers.
+
+## What is demo and what you connect
+
+The *Lumen Notes* board and its 240 ms "fetch" are local. There are no network calls, keys or
+accounts, and changes live in memory until the app restarts. Persistence, sync, conflict resolution
+and authentication are yours to build — the controller's immutable snapshots and typed results are
+the seams to put them behind, and the README inside the package describes each one.
+
+## Requirements
+
+- Flutter 3.35 or newer (verified on 3.50.0 / Dart 3.14.0)
+- Dart SDK >= 3.9.0 < 4.0.0
+- No third-party packages
+- No `android/` or `ios/` folders: run `flutter create` for your package name, then copy `lib/` and
+  `pubspec.yaml` over it
+
+## Licence
+
+Commercial licence: use the source in unlimited apps, modify it, ship it closed source. Do not
+resell or publish the source itself. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md).
+
+## Where to buy
+
+- Gumroad — $2.90: https://stephencolor.gumroad.com/l/flutter-boardforge-kit
+- Codester — $15: https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
+- The other nine kits in the series: https://www.codester.com/StephenColor
