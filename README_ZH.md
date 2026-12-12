@@ -2,6 +2,10 @@
 
 # BoardForge Kit for Flutter
 
+> ### 🎮 [在线交互试玩 →](https://stephencolor.github.io/flutter-ai-starter-kit/#kanban)
+>
+> 下面这块看板的可点击 HTML 复刻：拖动卡片、撑爆 WIP 上限、批量移动再一步撤销。不用安装、不用注册；语音套件与对话套件在同一页面，十款套件一页看完。
+
 **一套能撑过真实冲刺的看板引擎：分数排序键、原子移动与类型化拒绝、WIP 上限、批量撤销、可保存的筛选视图——零第三方依赖。**
 
 <p align="center">

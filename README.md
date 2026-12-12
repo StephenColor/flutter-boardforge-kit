@@ -2,6 +2,10 @@
 
 # BoardForge Kit for Flutter
 
+> ### 🎮 [Try the interactive live demo →](https://stephencolor.github.io/flutter-ai-starter-kit/#kanban)
+>
+> A clickable HTML recreation of the board below — drag a card, overfill a WIP lane, move a batch and undo it. No install, no signup: the voice and AI chat demos are on the same page, together with all ten kits.
+
 **A kanban board that survives a real sprint: fractional rank keys, atomic moves with typed refusals, WIP limits, batch undo and saved filter views — zero third-party dependencies.**
 
 <p align="center">
