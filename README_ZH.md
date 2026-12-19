@@ -13,7 +13,7 @@
 </p>
 
 本仓库是公开展示页。源码是商业包，在
-[Gumroad（$2.90）](https://stephencolor.gumroad.com/l/flutter-boardforge-kit) 与
+[Gumroad（$1.90）](https://stephencolor.gumroad.com/l/flutter-boardforge-kit) 与
 [Codester](https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine)
 出售。这里没有任何 `.dart` 文件。
 
@@ -121,7 +121,7 @@ controller.setQuery(view);
 
 ## 购买
 
-- Gumroad — $2.90：https://stephencolor.gumroad.com/l/flutter-boardforge-kit
+- Gumroad — $1.90：https://stephencolor.gumroad.com/l/flutter-boardforge-kit
 - Codester — $15：https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
 - 系列其余九款：https://www.codester.com/StephenColor
 
@@ -129,7 +129,7 @@ controller.setQuery(view);
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,676 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $29.00。
+十款零依赖 Flutter 套件，合计 1,676 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

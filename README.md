@@ -13,7 +13,7 @@
 </p>
 
 This repository is the public showcase. The source code is a commercial package, sold on
-[Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-boardforge-kit) and
+[Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-boardforge-kit) and
 [Codester](https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine).
 No `.dart` files live here.
 
@@ -146,7 +146,7 @@ resell or publish the source itself. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMME
 
 ## Where to buy
 
-- Gumroad — $2.90: https://stephencolor.gumroad.com/l/flutter-boardforge-kit
+- Gumroad — $1.90: https://stephencolor.gumroad.com/l/flutter-boardforge-kit
 - Codester — $15: https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
 - The other nine kits in the series: https://www.codester.com/StephenColor
 
@@ -155,7 +155,7 @@ resell or publish the source itself. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMME
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,676 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $29.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
