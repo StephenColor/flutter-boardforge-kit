@@ -49,7 +49,7 @@
 | **组件** | `BoardView`（拖拽到边缘自动滚动）、`BoardLaneColumn`（WIP 徽标 + 每个间隙都是投放区）、`BoardCardTile`、`BoardToolbar`、`CardDetailSheet`、空状态 |
 | **主题** | `BoardThemeData` 主题扩展：一个种子色出浅色与深色、8 个标签色、5 个列色，没有配置时回落到环境 `ColorScheme` |
 | **演示** | *Lumen Notes*：五列、15 张卡的冲刺看板，含满列、逾期卡、阻塞卡与批量移动 |
-| **质量** | `flutter analyze` 零问题、**289 项测试**、320/360/430dp × 1.0/2.0/3.0 倍字号、浅色与深色、RTL，发货 ZIP 解压后干净目录复测 |
+| **质量** | `flutter analyze` 零问题、**292 项测试**、320/360/430dp × 1.0/2.0/3.0 倍字号、浅色与深色、RTL，发货 ZIP 解压后干净目录复测 |
 
 <p align="center">
   <img src="showcase/screen-1-phone.png" width="230" alt="手机上的看板">
@@ -129,7 +129,7 @@ controller.setQuery(view);
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,699 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
+十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
