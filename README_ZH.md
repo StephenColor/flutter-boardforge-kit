@@ -125,6 +125,35 @@ controller.setQuery(view);
 - Codester — $15：https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
 - 系列其余九款：https://www.codester.com/StephenColor
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 292 项测试：通过 292、跳过 0、失败 0。** `flutter analyze`：无问题（Flutter 3.50.0 / Dart 3.14.0 实测）。
+- **测试全绿之后才抓出并修掉的真 Bug：1 个** —— 演示入口 · 时钟。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> 缺少 lib/main.dart，且 BoardDemoApp() 在 debug 下触发断言；唯一合法的无控制器调用还会把时钟冻住。在受审的七款套件里，看板引擎本身是最干净的一支。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Flutter 套件合计 1,731 项测试、20 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权与截图；完整源码（`lib/` 与 292 项测试）在付费压缩包里。本仓没有任何 `.dart` 文件。
+- **技术栈与要求：** Flutter 3.35+（Flutter 3.50.0 / Dart 3.14.0 实测），Dart SDK >= 3.9.0 < 4.0.0；零第三方依赖。
+- **演示是本地内存态。** *Lumen Notes* 看板与它 240 ms 的「fetch」不发起任何网络请求，不需要密钥或账号；改动只存在内存里，重启 App 即还原。
+- **不含持久化、同步、冲突解决与登录认证** —— 控制器不可变的快照和带类型的结果就是接入它们的接缝，下载包里的 README 逐个说明了这些接缝。
+- **不含 `android/` 与 `ios/` 目录：** 用自己的包名跑 `flutter create`，再把 `lib/` 与 `pubspec.yaml` 拷进去。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整源码（`lib/`）、292 项测试、截图、中英文 README、`CHANGELOG.md` 与商业授权。买前可以先[点开系列演示页的在线演示](https://stephencolor.github.io/flutter-ai-starter-kit/#kanban)：拖卡片、把 WIP 泳道塞满、批量移动再撤销 —— 无需安装。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一次买断：可用于不限数量的自营 App 与客户项目，可修改、可闭源发布；不得转售或再次发布源码本身。完整条款见 `LICENSE-COMMERCIAL.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Flutter Production Suite 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-boardforge-kit)：十款一起 **$14.90**（单买合计 $19.00）。
+
 ---
 
 ## Flutter Production Suite 全家桶

@@ -150,6 +150,35 @@ resell or publish the source itself. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMME
 - Codester — $15: https://www.codester.com/items/78291/boardforge-kit-flutter-kanban-board-engine
 - The other nine kits in the series: https://www.codester.com/StephenColor
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 292 tests: 292 passed, 0 skipped, 0 failing.** `flutter analyze`: clean (verified on Flutter 3.50.0 / Dart 3.14.0).
+- **Real bugs found after the suite was green: 1** — demo entry · clock.
+- **From the bug log (quoted from the audit record):**
+
+> No lib/main.dart, and BoardDemoApp() tripped an assert in debug; the one legal no-controller call also froze the clock. The board engine itself was the cleanest of the seven audited.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 1,731 tests and 20 real bugs across the ten Flutter kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** README, licence and screenshots live here; the full source (`lib/` and its 292-test suite) is the commercial package. No `.dart` files live here.
+- **Stack and requirements:** Flutter 3.35+ (verified on 3.50.0 / Dart 3.14.0), Dart SDK >= 3.9.0 < 4.0.0; no third-party packages.
+- **The demo is local and in memory.** The *Lumen Notes* board and its 240 ms "fetch" make no network calls, need no keys or accounts, and changes live in memory until the app restarts.
+- **Persistence, sync, conflict resolution and authentication are not included** — the controller's immutable snapshots and typed results are the seams to build on top of, and the README inside the package describes each one.
+- **No `android/` or `ios/` folders:** run `flutter create` for your package name, then copy `lib/` and `pubspec.yaml` over it.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full source (`lib/`), the 292-test suite, screenshots, README (EN + ZH), `CHANGELOG.md` and the commercial licence. Before buying, [try the clickable demo on the series demo page](https://stephencolor.github.io/flutter-ai-starter-kit/#kanban): drag a card, overfill a WIP lane, move a batch and undo it — no install.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: use the source in unlimited apps you own or build for clients, modify it and ship it closed source. Reselling or republishing the source itself is not allowed. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Flutter kits for **$14.90** in the [Flutter Production Suite bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-boardforge-kit) (vs $19.00 bought one at a time).
+
 ---
 
 ## The Flutter Production Suite
